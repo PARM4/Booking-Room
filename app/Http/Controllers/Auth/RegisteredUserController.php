@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\DashboardController;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -47,13 +48,29 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role'     => 'user',
             'avatar' => $path, // Pastikan ini 'avatar'
         ]);
+        
 
-        event(new Registered($user));
-        Auth::login($user);
+        $user = User::create([
+    'name' => $request->name,
+    'email' => $request->email,
+    'password' => Hash::make($request->password),
+    'role'     => 'user',
+    'avatar' => $path,
+]);
 
-        return redirect(route('dashboard', absolute: false));
+DashboardController::storeLog(
+    $user->id,
+    'Registrasi Akun',
+    'User mendaftar akun dengan email: ' . $user->email
+);
+
+event(new Registered($user));
+Auth::login($user);
+
+return redirect(route('dashboard', absolute: false));
     }
 
 }

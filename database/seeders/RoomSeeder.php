@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Room;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,52 +13,84 @@ class RoomSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Room::create([
-        'name' => 'Lab ICT 1',
-        'capacity' => 36,
-        'description' => 'Laboratorium Komputer ICT dengan kapasitas 36 orang dan 18 Computer, proyektor, AC dan LAN.'
+        Room::create([
+        'name_room' => 'Lab ICT 1',
+        'type' => 'Lab',
+        'kapasitas' => 25,
+        'status' => 'Tersedia',
+        ]);
+
+    Room::create([
+        'name_room' => 'Lab ICT 2',
+        'type' => 'Lab',
+        'kapasitas' => 25,
+        'status' => 'Tersedia',
+        ]);
+
+    Room::create([
+        'name_room' => 'Lab ICT 3',
+        'type' => 'Lab',
+        'kapasitas' => 25,
+        'status' => 'Tersedia',
+        ]);
+
+    Room::create([
+        'name_room' => 'Lab ICT 4',
+        'type' => 'Lab',
+        'kapasitas' => 25,
+        'status' => 'Perbaikan',
+        ]);
+
+    Room::create([
+        'name_room' => 'Lab UTBK 1',
+        'type' => 'Lab', 
+        'kapasitas' => 25,
+        'status' => 'Tersedia',
     ]);
 
-    \App\Models\Room::create([
-        'name' => 'Lab ICT 2',
-        'capacity' => 36,
-        'description' => 'Laboratorium Komputer ICT dengan kapasitas 36 orang dan 18 Computer, proyektor, AC dan LAN.'
+    Room::create([
+        'name_room' => 'Lab UTBK 2',
+        'type' => 'Lab',
+        'kapasitas' => 25,
+        'status' => 'Tersedia',
     ]);
 
-    \App\Models\Room::create([
-        'name' => 'Lab ICT 3',
-        'capacity' => 36,
-        'description' => 'Laboratorium Komputer ICT dengan kapasitas 36 orang dan 18 Computer, proyektor, AC dan LAN.'
+    Room::create([
+        'name_room' => 'HP 1',  
+        'type' => 'Kelas',
+        'kapasitas' => 30,
+        'status' => 'Tersedia',
     ]);
 
-    \App\Models\Room::create([
-        'name' => 'Lab ICT 4',
-        'capacity' => 36,
-        'description' => 'Laboratorium Komputer ICT dengan kapasitas 36 orang dan 18 Computer, proyektor, AC dan LAN.'
+    Room::create([
+        'name_room' => 'HP 2',
+        'type' => 'Kelas',
+        'kapasitas' => 25,
+        'status' => 'Perbaikan',
     ]);
-
-    \App\Models\Room::create([
-        'name' => 'Lab UTBK 1',
-        'capacity' => 30,
-        'description' => 'Ruangan UTBK di LAB Terpadu dengan kapasitas 30 orang dan 30 Computer, proyektor, AC.'
+    Room::create([
+        'name_room' => 'HP 3',
+        'type' => 'Kelas',
+        'kapasitas' => 25,
+        'status' => 'Tersedia',
     ]);
-
-    \App\Models\Room::create([
-        'name' => 'Lab UTBK 2',
-        'capacity' => 30,
-        'description' => 'Ruangan UTBK di LAB Terpadu dengan kapasitas 30 orang dan30 Computer, proyektor, AC.'
+    Room::create([
+        'name_room' => 'HP 4',
+        'type' => 'Kelas',
+        'kapasitas' => 25,
+        'status' => 'Perbaikan',
     ]);
-
-    \App\Models\Room::create([
-        'name' => 'Lab UTBK 3',
-        'capacity' => 30,
-        'description' => 'Ruangan UTBK di LAB Terpadu dengan kapasitas 30 orang dan30 Computer, proyektor, AC.'
+    Room::create([
+        'name_room' => 'HP 5',
+        'type' => 'Kelas',
+        'kapasitas' => 25,
+        'status' => 'Perbaikan',
     ]);
-
-    \App\Models\Room::create([
-        'name' => 'Lab UTBK 4',
-        'capacity' => 30,
-        'description' => 'Ruangan UTBK di LAB Terpadu dengan kapasitas 30 orang dan30 Computer, proyektor, AC.'
+    Room::create([
+        'name_room' => 'HP 6',
+        'type' => 'Kelas',
+        'kapasitas' => 25,
+        'status' => 'Tersedia',
     ]);
     }
 }

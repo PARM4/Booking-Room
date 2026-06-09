@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\DashboardController;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,9 +27,15 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
-        $request->session()->regenerate();
+    $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+    DashboardController::storeLog(
+        auth()->id(),
+        'Login',
+        'User berhasil login ke sistem'
+    );
+
+    return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**
@@ -36,6 +43,12 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        DashboardController::storeLog(
+        auth()->id(),
+        'Logout',
+        'Keluar dari sistem'
+    );   
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

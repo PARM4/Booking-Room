@@ -10,7 +10,7 @@
     <div class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
         <!-- Logo -->
         <div class="mb-8">
-            <img src="{{ asset('images/logoBookings.PNG') }}" alt="Logo" class="h-20 w-auto mx-auto shadow-lg rounded-xl">
+            <img src="{{ asset('images/logo_unsulbar.png') }}" alt="Logo" class="h-20 w-auto mx-auto shadow-lg rounded-xl">
         </div>
 
         <h1 class="text-4xl font-black text-gray-900 tracking-tight mb-2">BookingSystem</h1>

@@ -18,6 +18,7 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
+        
         return view('profile.edit', [
             'user' => $request->user(),
         ]);
@@ -41,6 +42,11 @@ class ProfileController extends Controller
             $user->avatar = $path; // PASTIKAN INI 'avatar', BUKAN 'photo_profile'
         }
         $user->save();
+        DashboardController::storeLog(
+            auth()->id(),
+            'Update Profil',
+            'User memperbarui profilnya'
+        );
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -58,6 +64,12 @@ class ProfileController extends Controller
         $user->delete();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        DashboardController::storeLog(
+            $user->id,
+            'Hapus Akun',
+            'User menghapus akunnya dengan email: ' . $user->email
+        );
+
     	return Redirect::to('/');
 	}
 /**

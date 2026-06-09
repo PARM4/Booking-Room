@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('rooms', function (Blueprint $table) {
-            $table->id(); 
-            $table->string('name');
-            $table->integer('capacity');
-            $table->text('description')->nullable();
+            $table->string('name_room',50)->primary();
+            $table->enum('type', ['Kelas', 'Lab']);
+            $table->integer('kapasitas');
+            $table->enum('status', ['Tersedia', 'Perbaikan']);
             $table->timestamps();
         });
     }
